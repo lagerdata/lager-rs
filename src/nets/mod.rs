@@ -7,6 +7,7 @@
 
 pub mod adc;
 pub mod arm;
+pub mod audio;
 pub mod battery;
 pub mod ble;
 pub mod ble_sniffer;

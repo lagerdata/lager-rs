@@ -114,3 +114,5 @@ the token to attach to a raw HTTP call against any other.
   (`PUT /nets/<name>/power-up` -> `set_power_up()`, `POST /nets/power-up` ->
   `power_up_plan()` and `apply_power_up()`, `/status` `netPowerUp` ->
   `BoxCapabilities::net_power_up`).
+- Box 0.69.0 + crate 0.15: the `audio` role (`level`, `noise-floor`,
+  `detect`, `wait-for-sound`, `wait-for-silence`, `record`).

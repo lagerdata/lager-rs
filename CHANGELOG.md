@@ -6,6 +6,22 @@ All notable changes to the `lager-net` crate are documented here.
 
 ### Added
 
+- **Audio nets** (`LagerBox::audio` / `AsyncLagerBox::audio` → `Audio` /
+  `AsyncAudio`) wrap the `audio` role that box software 0.69.0 added: a
+  microphone on the box (the one in a Logitech BRIO) that checks a device
+  makes, or stops making, noise. `level` reports the RMS and peak level in
+  dBFS and the dominant frequency, and with a `band` of `(low_hz, high_hz)`
+  the level inside that band. `noise_floor` measures the idle level to use as
+  a baseline. `is_sound_present` / `detect` compare one capture with a
+  `Threshold` (`Threshold::absolute`, or `Threshold::over_baseline` /
+  `over_baseline_by` from a noise floor), and `wait_for_sound` /
+  `wait_for_silence` listen until it is crossed and return the seconds it
+  took, or `None` at the timeout; the `*_report` variants return the levels
+  too. `record` returns a mono 48 kHz WAV file as bytes. `level`,
+  `noise_floor`, `detect` and `record` are retry-safe; the waits are not.
+  Mirrors the Python `Net.get(name, NetType.Audio)` API. Not yet run against
+  a real microphone.
+
 - **gpio power-up levels** (feature `admin`, box software 0.66.0 or later):
   `Admin::set_power_up` / `AsyncAdmin::set_power_up` declare or clear the
   level a LabJack T7 or U3 gpio net's pin takes when the LabJack powers up
