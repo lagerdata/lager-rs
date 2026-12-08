@@ -7,7 +7,7 @@ and run it with `cargo test` — no Python required.
 The crate is a pure HTTP/JSON client of the Lager box's API (port 9000):
 power supplies, battery simulators, e-loads, solar simulators, GPIO, ADC,
 DAC, thermocouples, watt meters, energy analyzers, SPI, I2C, USB hub ports,
-robot arms, webcams, routers, oscilloscopes, YubiHSM 2 HSMs, and
+robot arms, webcams, microphones, routers, oscilloscopes, YubiHSM 2 HSMs, and
 streaming UART — plus the box-level
 capabilities (its own BLE adapter, WiFi interface, BluFi ESP32 provisioning,
 USB bus enumeration, box-side `dfu-util` flashing, and box lock/reservation).
@@ -72,6 +72,7 @@ LAGER_BOX_HOST=192.168.1.42 cargo test
 | `UsbPort` | `lager.usb(name)` | `enable`/`disable`/`toggle`/`state`, `cycle` (off-wait-on, reports re-enumeration), `recover` |
 | `Arm` | `lager.arm(name)` | `position`, `move_to`/`move_by`, `go_home`, motor enable/disable, `set_acceleration` |
 | `Webcam` | `lager.webcam(name)` | `start`/`stop` MJPEG stream, `url`, `status` |
+| `Audio` | `lager.audio(name)` | `level`, `noise_floor`, `is_sound_present`/`detect` against a `Threshold`, `wait_for_sound`/`wait_for_silence`, `record` (WAV bytes) |
 | `Scope` | `lager.scope(name)` | channel `enable`, `set_scale`/`set_coupling`/`set_probe`/`set_offset`, `set_timebase`, `trigger_edge`/`trigger`, `run`/`single`/`stop`, `measure(Measurement::Frequency)`, `measure_all` |
 | `Hsm` | `lager.hsm(name)` | `info`, `generate`, `sign`, `public_key`, `objects`, `delete`, `reset` (credentials in `HsmAuth`) |
 | `Router` | `lager.router(name)` | `system_info`, interfaces/clients/leases, `block_internet`, generic `command(action, params)` |
@@ -139,6 +140,7 @@ newer surfaces need a newer box image and fail with
 | `ConnectOptions::transport` set to JTAG | >= 0.62.0 (checked against the debug service's `/health` features) |
 | `Ble::session_open()` / `session_force_close()` (`BleSession`) | >= 0.63.0 (`status().capabilities.ble_session`) |
 | `ble_sniffer()` | >= 0.65.0 (`status().capabilities.net_command_roles` lists `ble-sniffer`; an older box answers HTTP 404, net not found) |
+| `audio()` | >= 0.69.0 (`status().capabilities.net_command_roles` lists `audio`; an older box answers HTTP 404, net not found) |
 | `admin()`: `net_metadata()` / `set_net_metadata()` *(feature `admin`)* | >= 0.46.0 |
 | `admin()`: `bench_manifest()` *(feature `admin`)* | >= 0.50.0 |
 | `admin()`: the driver calls *(feature `admin`)* | >= 0.59.0 (a driver's Python packages: >= 0.60.0) |

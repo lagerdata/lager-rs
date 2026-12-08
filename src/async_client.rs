@@ -11,6 +11,7 @@ use crate::auth::{self, GatewayAuth};
 use crate::error::{Error, Result};
 use crate::nets::adc::AsyncAdc;
 use crate::nets::arm::AsyncArm;
+use crate::nets::audio::AsyncAudio;
 use crate::nets::battery::AsyncBattery;
 use crate::nets::ble::AsyncBle;
 use crate::nets::ble_sniffer::AsyncBleSniffer;
@@ -1033,6 +1034,15 @@ impl AsyncLagerBox {
     /// [`crate::nets::ble_sniffer`].
     pub fn ble_sniffer(&self, name: impl Into<String>) -> AsyncBleSniffer<'_> {
         AsyncBleSniffer {
+            client: self,
+            name: name.into(),
+        }
+    }
+
+    /// Handle for an audio (microphone) net (box >= 0.69.0). See
+    /// [`crate::nets::audio`].
+    pub fn audio(&self, name: impl Into<String>) -> AsyncAudio<'_> {
+        AsyncAudio {
             client: self,
             name: name.into(),
         }

@@ -9,6 +9,7 @@ use crate::chunked::ChunkedReader;
 use crate::error::{Error, Result};
 use crate::nets::adc::Adc;
 use crate::nets::arm::Arm;
+use crate::nets::audio::Audio;
 use crate::nets::battery::Battery;
 use crate::nets::ble::Ble;
 use crate::nets::ble_sniffer::BleSniffer;
@@ -1063,6 +1064,15 @@ impl LagerBox {
     /// [`crate::nets::ble_sniffer`].
     pub fn ble_sniffer(&self, name: impl Into<String>) -> BleSniffer<'_> {
         BleSniffer {
+            client: self,
+            name: name.into(),
+        }
+    }
+
+    /// Handle for an audio (microphone) net (box >= 0.69.0). See
+    /// [`crate::nets::audio`].
+    pub fn audio(&self, name: impl Into<String>) -> Audio<'_> {
+        Audio {
             client: self,
             name: name.into(),
         }
