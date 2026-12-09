@@ -4,6 +4,15 @@ All notable changes to the `lager-net` crate are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`BleSniffer::capture()` reports a sniffer failure as HTTP 502, as
+  `start()` does.** A capture job that failed with a backend error (a
+  missing or silent sniffer) and recorded nothing came back as
+  `Error::Box { status: 500, .. }`; the box answers the same failure from
+  `start` with 502. `AsyncBleSniffer::capture()` too. Code that matched 500
+  for this case must match 502. (#77)
+
 ## [0.15.0] - 2026-12-08
 
 Adds audio nets, which need box software 0.69.0 or later, and gpio power-up
