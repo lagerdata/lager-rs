@@ -446,12 +446,13 @@ pub(crate) mod ops {
     }
 
     /// A failed job with no file to download, as the error `start` would
-    /// have answered: 409 busy, 400 invalid, 500 otherwise.
+    /// have answered: 409 busy, 400 invalid, 502 otherwise (the box's
+    /// hardware error).
     pub(crate) fn job_failure(job: &SnifferJob) -> Error {
         let status = match job.error_kind {
             Some(SnifferErrorKind::Busy) => 409,
             Some(SnifferErrorKind::Invalid) => 400,
-            _ => 500,
+            _ => 502,
         };
         Error::Box {
             status,
@@ -513,7 +514,8 @@ impl BleSniffer<'_> {
     /// [`SnifferOptions::keep`]).
     ///
     /// A job that fails with nothing recorded is an error (HTTP 409 for a
-    /// busy sniffer, 400 for an invalid option, 500 otherwise). One that
+    /// busy sniffer, 400 for an invalid option, 502 otherwise, as `start`
+    /// answers). One that
     /// fails mid-capture returns what it recorded; see
     /// [`SnifferCapture::is_complete`]. A job still running 30 s past its
     /// duration is stopped, and [`crate::Error::Timeout`] if it does not end.
@@ -667,7 +669,12 @@ mod tests {
 
     #[test]
     fn a_failed_job_maps_to_the_status_start_would_answer() {
-        for (kind, status) in [("busy", 409), ("invalid", 400), ("backend", 500)] {
+        for (kind, status) in [
+            ("busy", 409),
+            ("invalid", 400),
+            ("backend", 502),
+            ("something-new", 502),
+        ] {
             let j = job(serde_json::json!({
                 "job": "x", "state": "failed", "file": "f.pcap",
                 "error": "boom", "error_kind": kind

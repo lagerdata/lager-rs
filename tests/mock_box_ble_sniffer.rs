@@ -392,6 +392,38 @@ mod blocking {
     }
 
     #[test]
+    fn a_silent_sniffer_with_nothing_recorded_is_the_502_start_answers() {
+        let server = MockServer::start();
+        mock_start(&server);
+        mock_action(
+            &server,
+            "job",
+            json!({"job": JOB}),
+            job(
+                "failed",
+                json!({
+                    "error": "[BleSniffer] Sniffer did not answer",
+                    "error_kind": "backend"
+                }),
+            ),
+        );
+        let download = mock_download(&server);
+        let lager = client(&server);
+        match lager
+            .ble_sniffer(NET)
+            .capture(&SnifferOptions::new(1.0))
+            .unwrap_err()
+        {
+            Error::Box { status, message } => {
+                assert_eq!(status, 502);
+                assert!(message.contains("did not answer"), "{message}");
+            }
+            other => panic!("{other:?}"),
+        }
+        download.assert_hits(0);
+    }
+
+    #[test]
     fn a_job_that_failed_mid_capture_returns_what_it_recorded() {
         let server = MockServer::start();
         mock_start(&server);
