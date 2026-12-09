@@ -23,7 +23,7 @@ box's debug service on port 8765.
 ```toml
 # Cargo.toml
 [dev-dependencies]
-lager = { package = "lager-net", version = "0.15" }
+lager = { package = "lager-net", version = "0.16" }
 ```
 
 ```rust
@@ -167,7 +167,7 @@ Both clients execute the exact same request builders and response parsers
 (the `wire` module), so the two transports cannot drift apart.
 
 ```toml
-lager = { package = "lager-net", version = "0.15", features = ["async"] }
+lager = { package = "lager-net", version = "0.16", features = ["async"] }
 ```
 
 The streams work on both clients too: `AsyncDebugNet::rtt()` returns a

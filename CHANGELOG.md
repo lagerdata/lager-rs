@@ -4,6 +4,11 @@ All notable changes to the `lager-net` crate are documented here.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-08
+
+Behavior change: `BleSniffer::capture()` reports a sniffer failure as HTTP
+502, not 500. Code that matched 500 for this case must match 502.
+
 ### Fixed
 
 - **`BleSniffer::capture()` reports a sniffer failure as HTTP 502, as
