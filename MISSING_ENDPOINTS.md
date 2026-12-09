@@ -33,7 +33,14 @@ capability flag, so an older box answers `Error::UnsupportedByBox`.
 
 ## Planned: the box serves it, the crate does not wrap it yet
 
-Nothing. Every route on port 9000 that a test or a setup script needs is
+- **BLE sniffer `scan` and `rssi`** (box 0.68.0, lagerdata/lager-rs#82).
+  `scan` lists the devices that advertise, with address, name, mean RSSI
+  and decoded advertising data; `rssi` reports packets and mean, minimum
+  and maximum RSSI per device, and the mean on channels 37, 38 and 39.
+  The box runs both as sniffer jobs. The Python `BleSniffer` net has
+  `scan()` and `rssi()`.
+
+Every other route on port 9000 that a test or a setup script needs is
 wrapped, or listed below as not planned. `LagerBox::bearer_token()` returns
 the token to attach to a raw HTTP call against any other.
 
