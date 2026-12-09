@@ -4,6 +4,12 @@ All notable changes to the `lager-net` crate are documented here.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-08
+
+Adds audio nets, which need box software 0.69.0 or later, and gpio power-up
+levels (feature `admin`), which need box software 0.66.0 or later. No
+behavior change for existing calls.
+
 ### Added
 
 - **Audio nets** (`LagerBox::audio` / `AsyncLagerBox::audio` → `Audio` /

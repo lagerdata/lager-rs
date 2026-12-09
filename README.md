@@ -23,7 +23,7 @@ box's debug service on port 8765.
 ```toml
 # Cargo.toml
 [dev-dependencies]
-lager = { package = "lager-net", version = "0.14" }
+lager = { package = "lager-net", version = "0.15" }
 ```
 
 ```rust
@@ -144,6 +144,7 @@ newer surfaces need a newer box image and fail with
 | `admin()`: `net_metadata()` / `set_net_metadata()` *(feature `admin`)* | >= 0.46.0 |
 | `admin()`: `bench_manifest()` *(feature `admin`)* | >= 0.50.0 |
 | `admin()`: the driver calls *(feature `admin`)* | >= 0.59.0 (a driver's Python packages: >= 0.60.0) |
+| `admin()`: `set_power_up()` / `power_up_plan()` / `apply_power_up()` *(feature `admin`)* | >= 0.66.0 (`status().capabilities.net_power_up`) |
 
 Fields an older box does not send come back as `None` rather than failing:
 `DebugStatus` / `DebugInfo` `gdbserver_running` and `target_attached`
@@ -166,7 +167,7 @@ Both clients execute the exact same request builders and response parsers
 (the `wire` module), so the two transports cannot drift apart.
 
 ```toml
-lager = { package = "lager-net", version = "0.14", features = ["async"] }
+lager = { package = "lager-net", version = "0.15", features = ["async"] }
 ```
 
 The streams work on both clients too: `AsyncDebugNet::rtt()` returns a
