@@ -210,6 +210,11 @@ pub use nets::scope::{
 pub use nets::scope_trace::{ScopeCapture, TraceChannel, TraceCoupling};
 pub use nets::spi::{BitOrder, CsActive, CsMode, SpiConfig, SpiOptions, SpiTransfer};
 pub use nets::supply::ProtectionLimits;
+pub use nets::webcam::{
+    CameraMode, CameraModes, FrameSize, RecordOptions, RecordedVideo, Rotation, SnapshotFrame,
+    SnapshotOptions, ViewChange, WebcamRecording, WebcamRegion, WebcamSnapshot, WebcamStreamDetail,
+    WebcamView, WEBCAM_VIEW_SINCE,
+};
 
 /// Debug-service response types.
 pub use wire::{

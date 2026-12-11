@@ -71,7 +71,7 @@ LAGER_BOX_HOST=192.168.1.42 cargo test
 | `I2c` | `lager.i2c(name)` | `configure`, `scan`, `read`, `write`, `write_read` |
 | `UsbPort` | `lager.usb(name)` | `enable`/`disable`/`toggle`/`state`, `cycle` (off-wait-on, reports re-enumeration), `recover` |
 | `Arm` | `lager.arm(name)` | `position`, `move_to`/`move_by`, `go_home`, motor enable/disable, `set_acceleration` |
-| `Webcam` | `lager.webcam(name)` | `start`/`stop` MJPEG stream, `url`, `status` |
+| `Webcam` | `lager.webcam(name)` | `start`/`stop` MJPEG stream, `url`, `status`/`status_detail`, `snapshot`/`snapshot_with` (region, zoom about a point, full resolution, grid), `view`/`set_view` (zoom, pan, rotate, flip), `record` (MP4 bytes) |
 | `Audio` | `lager.audio(name)` | `level`, `noise_floor`, `is_sound_present`/`detect` against a `Threshold`, `wait_for_sound`/`wait_for_silence`, `record` (WAV bytes) |
 | `Scope` | `lager.scope(name)` | channel `enable`, `set_scale`/`set_coupling`/`set_probe`/`set_offset`, `set_timebase`, `trigger_edge`/`trigger`, `run`/`single`/`stop`, `measure(Measurement::Frequency)`, `measure_all` |
 | `Hsm` | `lager.hsm(name)` | `info`, `generate`, `sign`, `public_key`, `objects`, `delete`, `reset` (credentials in `HsmAuth`) |
@@ -141,6 +141,7 @@ newer surfaces need a newer box image and fail with
 | `Ble::session_open()` / `session_force_close()` (`BleSession`) | >= 0.63.0 (`status().capabilities.ble_session`) |
 | `ble_sniffer()` | >= 0.65.0 (`status().capabilities.net_command_roles` lists `ble-sniffer`; an older box answers HTTP 404, net not found) |
 | `audio()` | >= 0.69.0 (`status().capabilities.net_command_roles` lists `audio`; an older box answers HTTP 404, net not found) |
+| `Webcam::view()` / `set_view()` / `record()`, `snapshot_with()` with any option set, `status_detail()`'s `stream` | >= 0.70.0 (an older box answers `Error::UnsupportedByBox`; `status_detail()` there returns `stream: None`; a stream started before the update answers `Error::StreamRestartRequired`) |
 | `admin()`: `net_metadata()` / `set_net_metadata()` *(feature `admin`)* | >= 0.46.0 |
 | `admin()`: `bench_manifest()` *(feature `admin`)* | >= 0.50.0 |
 | `admin()`: the driver calls *(feature `admin`)* | >= 0.59.0 (a driver's Python packages: >= 0.60.0) |

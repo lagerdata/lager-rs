@@ -1589,6 +1589,12 @@ pub struct WebcamStatus {
     /// Who the starter said it was, when it said (box >= 0.47.0).
     #[serde(default)]
     pub started_by: Option<String>,
+    /// What the running stream says about its picture: filled by
+    /// [`Webcam::status_detail`](crate::Webcam::status_detail) only, and
+    /// `None` there on a box older than 0.70.0 or for a stream started
+    /// before the box was updated.
+    #[serde(default)]
+    pub stream: Option<crate::nets::webcam::WebcamStreamDetail>,
 }
 
 /// System information for a router net (`system_info` action).

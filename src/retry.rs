@@ -285,7 +285,16 @@ fn net_command_is_retry_safe(role: Option<&str>, action: &str, body: &Value) -> 
         ),
         Some("watt-meter") => matches!(action, "power" | "current" | "voltage" | "all"),
         Some("energy-analyzer") => matches!(action, "read_energy" | "read_stats"),
-        Some("webcam") => matches!(action, "status" | "url"),
+        // `view` with no fields reads the view; with fields it can move it
+        // relatively (`zoom_by`, `dx`, `dy`), so it is sent once.
+        Some("webcam") => match action {
+            "status" | "url" => true,
+            "view" => body
+                .pointer("/params")
+                .and_then(Value::as_object)
+                .map_or(true, |p| p.is_empty()),
+            _ => false,
+        },
         Some("arm") => matches!(action, "position" | "get_acceleration"),
         // `measure` configures the meter to the same function/range each
         // time. Not `errors`: reading the SCPI error queue drains it.
@@ -367,5 +376,16 @@ mod tests {
         assert!(is_retry_safe(&adc));
         let debug = wire::debug_request("/debug/flash", json!({}), Timeout::Default);
         assert!(!is_retry_safe(&debug));
+    }
+    #[test]
+    fn webcam_view_is_retried_only_as_a_read() {
+        let view = |params| wire::net_command("cam1", "webcam", "view", params, Timeout::Default);
+        assert!(is_retry_safe(&view(json!({}))));
+        assert!(!is_retry_safe(&view(json!({"zoom_by": 2.0}))));
+        assert!(!is_retry_safe(&view(json!({"dx": 0.5}))));
+        let action = |a| wire::net_command("cam1", "webcam", a, json!({}), Timeout::Default);
+        assert!(is_retry_safe(&action("status")));
+        assert!(!is_retry_safe(&action("record")));
+        assert!(!is_retry_safe(&action("snapshot")));
     }
 }

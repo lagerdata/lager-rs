@@ -73,6 +73,18 @@ pub enum Error {
     },
     /// The box's response could not be parsed into the expected shape.
     Decode(String),
+    /// An argument the box would refuse, caught before any request was
+    /// sent: a number that is not finite or is out of the box's range, or
+    /// options that conflict. Carries the box's own wording for the refusal.
+    InvalidArgument(String),
+    /// The box is new enough, but the net's stream was started by an older
+    /// box version that lacks what was asked of it (a webcam view, still
+    /// options, or a recording). A stream keeps the software it was started
+    /// with: stop it and start it again.
+    StreamRestartRequired {
+        /// The box's message, naming the net and what the stream lacks.
+        message: String,
+    },
     /// The net type exists in the Lager Python API but its box endpoint is
     /// not yet available on the `:9000` HTTP API, so this crate ships it as a
     /// documented stub. No net type returns this since the scope stub became
@@ -189,6 +201,8 @@ impl fmt::Display for Error {
                 "{message}. This box image does not support this endpoint; update the box"
             ),
             Error::Decode(msg) => write!(f, "could not decode box response: {msg}"),
+            Error::InvalidArgument(msg) => write!(f, "invalid argument: {msg}"),
+            Error::StreamRestartRequired { message } => write!(f, "{message}"),
             Error::NotSupportedByBox { feature, details } => write!(
                 f,
                 "'{feature}' is not yet available over the box HTTP API: {details}"
