@@ -4,6 +4,48 @@ All notable changes to the `lager-net` crate are documented here.
 
 ## [Unreleased]
 
+Adds the webcam view, recording, still options and stream detail that box
+software 0.70.0 serves. No behavior change for existing calls.
+
+### Added
+
+- **Webcam view.** `Webcam::view()` reads a running stream's zoom, pan and
+  orientation, and `Webcam::set_view(&ViewChange)` changes any of them in one
+  checked step: `zoom` or `zoom_by`, `x`/`y` or `dx`/`dy`, `region`,
+  `rotate` (`Rotation`), `flip_h`, `flip_v` and `reset`. The returned
+  `WebcamView` names in `clamped` any value the box pulled into range.
+- **Webcam recording.** `Webcam::record(&RecordOptions)` returns a short MP4
+  video of the stream (0.5 to 60 s, 1 to 60 fps, `max_size`) as
+  `WebcamRecording`, with `RecordedVideo` describing it: size, rate,
+  frames, distinct camera frames, the longest stall, and `truncated` when
+  the box stopped at its 64 MB limit (`"size"`) or could not keep up
+  (`"slow"`).
+- **Still options.** `Webcam::snapshot_with(&SnapshotOptions)` takes a still
+  of part of the picture (`region`, or `center` with `zoom` up to 32) without
+  changing the stream, at the camera's largest resolution (`full_res`),
+  scaled down (`max_size`), with a coordinate grid (`grid`), or from a frame
+  taken after the request (`fresh`). `WebcamSnapshot::frame` describes the
+  still. `Webcam::snapshot()` is unchanged.
+- **Stream detail.** `Webcam::status_detail()` fills the new
+  `WebcamStatus::stream` (`WebcamStreamDetail`): the capture mode and the
+  modes the camera offers, the measured frame rate, the age of the newest
+  frame, whether the camera is open, macOS camera access, and the view.
+- The async client has each of these on `AsyncWebcam`.
+- **`Error::InvalidArgument`**: the webcam calls above check their arguments
+  against the box's own limits (finite numbers, ranges, options that
+  conflict) and refuse before any request is sent, in the box's words.
+- **`Error::StreamRestartRequired`**: a stream started before the box was
+  updated to 0.70.0 lacks the view, still options and recording. The box
+  says so, and the crate reports it as this variant: stop the stream and
+  start it again.
+
+On a box older than 0.70.0, `view`, `set_view` and `record` fail with
+`Error::UnsupportedByBox`, and so does `snapshot_with` with any option set:
+such a box ignores the options and sends the stream's own picture, which
+the crate does not pass off as the still that was asked for.
+`status_detail` there returns `stream: None`. A `view` with no fields is a
+read and is retried after a gateway restart; a change is sent once.
+
 ## [0.16.0] - 2026-12-08
 
 Behavior change: `BleSniffer::capture()` reports a sniffer failure as HTTP

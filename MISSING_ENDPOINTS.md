@@ -66,7 +66,12 @@ the token to attach to a raw HTTP call against any other.
   `GET /nets/state?stream=1` (NDJSON). `Supply::state()`,
   `Battery::state()` and `nets_state()` cover the reads; poll them.
 - **The webcam per-stream `/api/*` servers.** `Webcam::url()` gives the
-  stream; the per-stream servers are for the box's own viewer page.
+  stream; the per-stream servers are for the box's own viewer page. What a
+  test needs from them, the box serves on `/net/command` since 0.70.0, and
+  the crate wraps it there: the view (`view()` / `set_view()`), stills of
+  part of the picture (`snapshot_with()`), recordings (`record()`) and the
+  stream's state (`status_detail()`). Camera controls (exposure, focus,
+  white balance) and capture modes stay on the per-stream servers.
 - **`lager python` remote-script execution and job control** (submit,
   detach, reattach, kill). The crate exists to replace those box-side Python
   scripts with Rust running on the host, so driving them is a non-goal.
@@ -123,3 +128,6 @@ the token to attach to a raw HTTP call against any other.
   `BoxCapabilities::net_power_up`).
 - Box 0.69.0 + crate 0.15: the `audio` role (`level`, `noise-floor`,
   `detect`, `wait-for-sound`, `wait-for-silence`, `record`).
+- Box 0.70.0 + crate 0.17: the webcam `view` and `record` actions, the
+  `snapshot` options (`region`, `center` with `zoom`, `full_res`,
+  `max_size`, `grid`, `fresh`) and `status` with `detail`.
