@@ -18,7 +18,7 @@
 //!
 //! ```toml
 //! [dev-dependencies]
-//! lager = { package = "lager-net", version = "0.16" }
+//! lager = { package = "lager-net", version = "0.17" }
 //! ```
 //!
 //! ```no_run
