@@ -4,6 +4,8 @@ All notable changes to the `lager-net` crate are documented here.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-11
+
 Adds the webcam view, recording, still options and stream detail that box
 software 0.70.0 serves. No behavior change for existing calls.
 
