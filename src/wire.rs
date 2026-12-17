@@ -1432,6 +1432,23 @@ pub struct EloadState {
     /// Constant-power setpoint (W). Sent only in CP mode.
     #[serde(default, deserialize_with = "lenient::opt_f64")]
     pub power_setting: Option<f64>,
+    /// Von (V), the input voltage at which the load starts to sink. Sent by
+    /// a GW Instek PEL-3000 only (box >= 0.71.0).
+    #[serde(default, deserialize_with = "lenient::opt_f64")]
+    pub von: Option<f64>,
+    /// Whether the load keeps sinking after the input falls back below Von.
+    /// Sent by a PEL-3000 only (box >= 0.71.0).
+    #[serde(default, deserialize_with = "lenient::opt_bool")]
+    pub von_latch: Option<bool>,
+    /// The current range as the load names it, such as `"HIGH"` or `"LOW"`.
+    /// Sent by a PEL-3000 only (box >= 0.71.0).
+    #[serde(default)]
+    pub current_range: Option<String>,
+    /// The protection or fault conditions active now, such as `["OV"]`;
+    /// empty when clear. A condition is listed only while it lasts. Sent by
+    /// a PEL-3000 only (box >= 0.71.0); `None` from any other load.
+    #[serde(default)]
+    pub protection: Option<Vec<String>>,
     /// Any extra driver-specific fields.
     #[serde(flatten)]
     pub extra: Map<String, Value>,

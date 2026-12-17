@@ -197,7 +197,7 @@ pub use nets::debug::{
 };
 pub use nets::dfu::DfuOptions;
 pub use nets::dmm::{DmmFunction, DmmOptions, DmmReading};
-pub use nets::eload::EloadMode;
+pub use nets::eload::{CurrentRange, EloadMode, EloadRange, EloadVon, ELOAD_RANGE_VON_SINCE};
 pub use nets::gpio::{Level, WaitForLevelOptions};
 pub use nets::hsm::{GenerateKey, GeneratedKey, HsmAuth, HsmInfo, HsmObject};
 pub use nets::router::{AccessListEntry, RouterBaseline, SecurityProfile};

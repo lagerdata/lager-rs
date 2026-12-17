@@ -27,6 +27,13 @@ capability flag, so an older box answers `Error::UnsupportedByBox`.
 - **Router client checks.** The router driver can report whether a client
   is connected and set client isolation, but neither is an action of the
   `router` role.
+- **E-load trip status and error queue (GW Instek PEL-3000).** The Python
+  API has `trip_status()`, the poll a test that relies on the load staying
+  on needs (input state, the protection conditions active now and those
+  latched since the previous poll, measured current and voltage), and
+  `errors()`, the load's SCPI error queue. Neither is an action of the
+  `eload` role. The conditions active now are already reachable: a
+  PEL-3000 sends them as `protection` in `state` (`EloadState::protection`).
 - **Scope single capture without a live view.** A Rigol MSO5000 net with no
   HDMI capture card paired is refused a stream ticket, so `Scope::capture`
   cannot fetch one capture from it, although the scope itself could answer.
@@ -131,3 +138,7 @@ the token to attach to a raw HTTP call against any other.
 - Box 0.70.0 + crate 0.17: the webcam `view` and `record` actions, the
   `snapshot` options (`region`, `center` with `zoom`, `full_res`,
   `max_size`, `grid`, `fresh`) and `status` with `detail`.
+- Box 0.71.0 + crate (unreleased): the e-load `range` and `von` actions
+  (`Eload::current_range()`, `set_current_range()`, `von()`, `set_von()`,
+  `set_von_latch()`, GW Instek PEL-3000 only) and the PEL-3000 fields in
+  `state` (`von`, `von_latch`, `current_range`, `protection`).

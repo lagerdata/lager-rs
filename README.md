@@ -60,7 +60,7 @@ LAGER_BOX_HOST=192.168.1.42 cargo test
 | --- | --- | --- |
 | `Supply` | `lager.supply(name)` | `set_voltage`, `set_current`, `enable`/`disable`, OCP/OVP, `state()` |
 | `Battery` | `lager.battery(name)` | `set_soc`, `set_voc`, model/capacity/mode, `state()` |
-| `Eload` | `lager.eload(name)` | `set(EloadMode::Cc, 0.5)`, `setpoint`, `state()` |
+| `Eload` | `lager.eload(name)` | `set(EloadMode::Cc, 0.5)`, `setpoint`, `state()`, `enable()`; PEL-3000: `set_current_range()`, `set_von()` |
 | `Solar` | `lager.solar(name)` | `set`/`stop` PV simulation, `irradiance`/`set_irradiance`, `voc`, `mpp_voltage`/`mpp_current`, `resistance`, `temperature` |
 | `Gpio` | `lager.gpio(name)` | `input`, `output`, `toggle`, `wait_for_level` (hardware-timed) |
 | `Adc` / `Dac` | `lager.adc(name)` / `lager.dac(name)` | `read()`; `set(volts)` |
@@ -142,6 +142,7 @@ newer surfaces need a newer box image and fail with
 | `ble_sniffer()` | >= 0.65.0 (`status().capabilities.net_command_roles` lists `ble-sniffer`; an older box answers HTTP 404, net not found) |
 | `audio()` | >= 0.69.0 (`status().capabilities.net_command_roles` lists `audio`; an older box answers HTTP 404, net not found) |
 | `Webcam::view()` / `set_view()` / `record()`, `snapshot_with()` with any option set, `status_detail()`'s `stream` | >= 0.70.0 (an older box answers `Error::UnsupportedByBox`; `status_detail()` there returns `stream: None`; a stream started before the update answers `Error::StreamRestartRequired`) |
+| `Eload::current_range()` / `set_current_range()` / `von()` / `set_von()` / `set_von_latch()` | >= 0.71.0, GW Instek PEL-3000 nets only (an older box answers `Error::UnsupportedByBox`; another load is refused with `Error::Box`, HTTP 502) |
 | `admin()`: `net_metadata()` / `set_net_metadata()` *(feature `admin`)* | >= 0.46.0 |
 | `admin()`: `bench_manifest()` *(feature `admin`)* | >= 0.50.0 |
 | `admin()`: the driver calls *(feature `admin`)* | >= 0.59.0 (a driver's Python packages: >= 0.60.0) |
@@ -351,8 +352,8 @@ the box refuses the key rather than storing a limit nothing enforces.
 ## Not yet on the HTTP API
 
 A few things the box's Python API does have no box HTTP route yet: logic
-analyzer, rotation and actuate nets, e-load enable/disable, battery ESR, BLE
-GATT and WiFi disconnect among them. [`MISSING_ENDPOINTS.md`](MISSING_ENDPOINTS.md)
+analyzer nets, router client checks, and the PEL-3000 e-load's trip status
+and error queue among them. [`MISSING_ENDPOINTS.md`](MISSING_ENDPOINTS.md)
 lists them, with the box administration routes the crate does not wrap yet
 and what is deliberately left out.
 
