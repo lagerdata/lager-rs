@@ -4,6 +4,25 @@ All notable changes to the `lager-net` crate are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **PEL-3000 current range and Von** (box software 0.71.0, GW Instek
+  PEL-3000 e-loads). `Eload::current_range()` reads the current range and
+  the CC setpoint it holds, and `set_current_range(CurrentRange)` changes it
+  (`High`, `Low`, or `Mid` on older models) and returns the setpoint the new
+  range brings back; the box refuses the change while the input is on.
+  `Eload::von()` reads Von and its latch, `set_von(volts)` sets Von, and
+  `set_von_latch(bool)` turns the latch on or off; each returns both as the
+  load reports them afterwards, as `EloadRange` and `EloadVon`. `set_von`
+  refuses a negative or non-finite value with `Error::InvalidArgument`
+  before any request. On a box older than 0.71.0 these fail with
+  `Error::UnsupportedByBox`; another load is refused by the box with
+  `Error::Box` (HTTP 502). The async client has each of these on
+  `AsyncEload`, and the retry after a box-service restart covers them.
+- **`EloadState` fields from a PEL-3000**: `von`, `von_latch`,
+  `current_range` and `protection` (the protection conditions active now).
+  They are `None` for any other load.
+
 ## [0.17.0] - 2026-12-11
 
 Adds the webcam view, recording, still options and stream detail that box

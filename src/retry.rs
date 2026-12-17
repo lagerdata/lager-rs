@@ -273,10 +273,11 @@ fn net_command_is_retry_safe(role: Option<&str>, action: &str, body: &Value) -> 
             _ => false,
         },
         // Mode reads/setpoints (`cc`/`cv`/`cr`/`cp`, with or without a
-        // value) are absolute.
+        // value), the current range and Von (a read, or an absolute value
+        // that the box reads back) are absolute.
         Some("eload") => matches!(
             action,
-            "state" | "enable" | "disable" | "cc" | "cv" | "cr" | "cp"
+            "state" | "enable" | "disable" | "cc" | "cv" | "cr" | "cp" | "range" | "von"
         ),
         // Not `set`/`stop` (entering and leaving solar mode).
         Some("solar") => matches!(
@@ -376,6 +377,18 @@ mod tests {
         assert!(is_retry_safe(&adc));
         let debug = wire::debug_request("/debug/flash", json!({}), Timeout::Default);
         assert!(!is_retry_safe(&debug));
+    }
+    #[test]
+    fn eload_range_and_von_are_retried() {
+        let eload = |a, params| wire::net_command("load1", "eload", a, params, Timeout::Default);
+        assert!(is_retry_safe(&eload("range", json!({}))));
+        assert!(is_retry_safe(&eload("range", json!({"value": "LOW"}))));
+        assert!(is_retry_safe(&eload("von", json!({}))));
+        assert!(is_retry_safe(&eload(
+            "von",
+            json!({"value": 1.5, "latch": true})
+        )));
+        assert!(!is_retry_safe(&eload("trip_status", json!({}))));
     }
     #[test]
     fn webcam_view_is_retried_only_as_a_read() {
